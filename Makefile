@@ -1,8 +1,8 @@
 .PHONY: install run debug clean lint lint-strict
 
 install:
-	pip install --break-system-packages -r requirements.txt 2>/dev/null || pip install --break-system-packages mazegenerator-00001/mazegenerator-2.1.0-py3-none-any.whl
-	pip install --break-system-packages flake8 mypy
+	pip install -r requirements.txt 2>/dev/null || pip install mazegenerator-00001/mazegenerator-2.1.0-py3-none-any.whl
+	pip install flake8 mypy
 
 run:
 	PYTHONPATH=src python3 pac-man.py config/config.json
