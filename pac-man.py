@@ -10,17 +10,17 @@ import logging
 import sys
 from pathlib import Path
 
-_SRC_DIR = Path(__file__).resolve().parent / "src"
-if str(_SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(_SRC_DIR))
-
-from game_engine.config import (  # noqa: E402
+from game_engine.config import (
     MSG_FINAL_SCORE,
     MSG_USAGE,
     load_config,
 )
-from game_engine.game import Game  # noqa: E402
-from game_engine.rendering import GameLoop, NullRenderer  # noqa: E402
+from game_engine.game import Game
+from game_engine.rendering import GameLoop, NullRenderer
+
+_SRC_DIR = Path(__file__).resolve().parent / "src"
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 
 
 def main(argv: list[str]) -> int:
