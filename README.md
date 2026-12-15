@@ -5,8 +5,8 @@
 ## Description
 
 A Python reimplementation of the classic Pac-Man arcade game.  The project is
-split between two contributors: the core game engine, algorithms, maze
-integration, scoring, highscore system and cheat mode (this part), and the
+split in two: the core game engine, algorithms, maze
+integration, scoring, highscore system and cheat mode, and the
 graphical user interface (Pygame).
 
 The engine is intentionally GUI-agnostic: it exposes a `Game` object with an
