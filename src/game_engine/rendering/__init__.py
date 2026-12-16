@@ -1,6 +1,6 @@
 """Rendering package for the Pac-Man engine."""
 
-from .loop import GameLoop
-from .renderer import NullRenderer, Renderer
+from .game_loop import GameLoop
+from .renderer_protocol import NullRenderer, Renderer
 
 __all__ = ["GameLoop", "NullRenderer", "Renderer"]

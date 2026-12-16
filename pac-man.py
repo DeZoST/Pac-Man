@@ -10,17 +10,16 @@ import logging
 import sys
 from pathlib import Path
 
-from game_engine.config import (
-    MSG_FINAL_SCORE,
-    MSG_USAGE,
-    load_config,
-)
-from game_engine.game import Game
-from game_engine.rendering import GameLoop, NullRenderer
+_ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(_ROOT / "src"))
+for wheel in (_ROOT / "mazegenerator-00001").glob("*.whl"):
+    sys.path.append(str(wheel))
 
-_SRC_DIR = Path(__file__).resolve().parent / "src"
-if str(_SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(_SRC_DIR))
+from game_engine.config import (  # noqa: E402
+    MSG_FINAL_SCORE, MSG_USAGE, load_config,
+)
+from game_engine.game import Game  # noqa: E402
+from game_engine.rendering.screen_controller import run_game  # noqa: E402
 
 
 def main(argv: list[str]) -> int:
@@ -45,14 +44,11 @@ def main(argv: list[str]) -> int:
         return 1
 
     game = Game(config)
-    game.start_game()
-
-    renderer = NullRenderer()
-    loop = GameLoop(game, renderer=renderer, fps=10, max_seconds=5.0)
-    loop.run()
-
-    if game.score > 0:
-        game.highscore.save()
+    try:
+        run_game(game)
+    except (RuntimeError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
 
     print(
         MSG_FINAL_SCORE.format(

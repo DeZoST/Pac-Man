@@ -1,7 +1,7 @@
 .PHONY: install run debug clean lint lint-strict
 
 install:
-	pip install -r requirements.txt 2>/dev/null || pip install mazegenerator-00001/mazegenerator-2.1.0-py3-none-any.whl
+	python3 -m pip install -r requirements.txt
 	pip install flake8 mypy
 
 run:

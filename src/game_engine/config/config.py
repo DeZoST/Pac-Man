@@ -296,10 +296,13 @@ def load_config(path: str | Path) -> GameConfig:
             "level_max_time",
         )
 
-    if not config.levels:
-        config.levels = [
-            LevelConfig() for _ in range(DEFAULT_LEVEL_COUNT)
-        ]
+    missing = DEFAULT_LEVEL_COUNT - len(config.levels)
+    if missing > 0:
+        logger.warning(
+            "Config has %d levels; adding %d default levels to reach %d",
+            len(config.levels), missing, DEFAULT_LEVEL_COUNT,
+        )
+        config.levels.extend(LevelConfig() for _ in range(missing))
 
     return config
 

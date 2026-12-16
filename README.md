@@ -21,7 +21,7 @@ poll every frame.
 make install
 ```
 
-This installs the assigned `mazegenerator` package and the linting tools.
+This installs the assigned `mazegenerator` package, Pygame and the linting tools.
 
 ### Run
 
@@ -30,6 +30,35 @@ make run
 # or
 python3 pac-man.py config.json
 ```
+
+### Controls
+
+Run `python3 pregame_graphics.py` to open the same interface with the default config.
+
+| Action | Keys |
+| --- | --- |
+| Select a main menu or pause option | Up / Down, then Enter or Space |
+| Move | Arrow keys, WASD or ZQSD |
+| Pause or resume | Escape |
+| Leave the controls or leaderboard screen | Enter or Escape |
+| Save a qualifying score | Type a name, then press Enter. Backspace edits the name and Escape skips saving. |
+| Toggle invincibility or freeze ghosts | I or F, respectively |
+| Add one life or skip a level | L or K, respectively |
+| Double speed or restore normal speed | + or -, respectively |
+
+### Graphical interface
+
+Choose **Jouer** to start. Collect the white dots and the four bananas.
+A banana temporarily makes ghosts edible. Look for a turquoise ring
+around a blue ghost. A blue ghost without the ring can still cost you
+a life. After you eat a ghost, its eyes travel back to its corner.
+
+The top bar shows score, lives, level and remaining time. Active test
+modes appear below the maze. Open **Commandes** for the controls or
+**Meilleurs scores** for the top ten. The menus are in French.
+
+See the [Pygame integration guide](GUI_INTEGRATION.md) for screen
+transitions, drawing logic and the [sprite inventory](assets/README.md).
 
 ### Debug
 
@@ -58,7 +87,7 @@ warning is logged.
 | Key | Default | Description |
 |-----|---------|-------------|
 | `highscore_filename` | `highscores.json` | Where highscores are stored |
-| `levels` | 10 levels 15x15 | Array of `{width, height}` |
+| `levels` | 10 levels 15x15 | Array of `{width, height}`. Shorter lists are padded to 10 levels with 15x15 mazes. |
 | `lives` | 3 | Starting lives |
 | `pacgum` | 42 | Reserved (pacgum count derived from maze) |
 | `points_per_pacgum` | 10 | Points per pacgum |
@@ -93,25 +122,36 @@ produce Pac-Man-compatible (braided) corridors.
 - `src/game_engine/game/game.py` - game state machine, scoring, progression.
 - `src/game_engine/cheats/cheats.py` - cheat mode flags.
 - `src/game_engine/highscore/highscore.py` - persistent highscores.
-- `src/game_engine/rendering/renderer.py` - renderer protocol and null renderer.
-- `src/game_engine/rendering/loop.py` - simple game loop helper.
+- [screen_controller.py](src/game_engine/rendering/screen_controller.py) - Pygame window, events, screens and name entry.
+- [game_graphics.py](src/game_engine/rendering/game_graphics.py) - maze, sprites, menus, text and status bar.
+- `src/game_engine/rendering/renderer_protocol.py` - renderer protocol and null renderer.
+- `src/game_engine/rendering/game_loop.py` - simple game loop helper.
 
 Ghost AI implements the classic personalities (Blinky, Pinky, Inky, Clyde)
 with scatter/chase cycles and frightened/eaten states.
 
 ## General software architecture
 
-The engine is layered: configuration -> maze adapter -> entities -> game
-state machine.  Rendering is decoupled behind a `Renderer` protocol, so the
-GUI layer (Pygame) can be plugged in without modifying the engine.  The GUI
-calls `Game.update(dt, InputState)` and `Game.snapshot()` each frame.
+[pac-man.py](pac-man.py) loads the configuration, creates a `Game` and
+calls `run_game(game)`. The Pygame `Interface` translates key presses
+into movement requests and game commands. On the game page, it passes
+elapsed time and an `InputState` to `Game.update()`. It reads
+`Game.snapshot()` to choose the screen and passes drawing work to `View`.
+The engine owns movement, collisions, scoring and level progression.
+The separate `GameLoop` and `Renderer` helpers are unused by this entry point.
 
 ## Project management
 
-See the `project_management/` directory for notes on team organization and
-progress.
+The team split the engine and interface work around the snapshot API.
+[Project notes](project_management/notes.md) record responsibilities,
+milestones, risks and acceptance checks.
 
 ## Resources
 
+- [Pygame events](https://www.pygame.org/docs/ref/event.html) for keyboard and window events.
+- [Pygame surfaces](https://www.pygame.org/docs/ref/surface.html) for drawing and transparency.
+- [Pygame transforms](https://www.pygame.org/docs/ref/transform.html) for resizing sprites.
 
-AI was used to assist with documentation, design choices, debugging
+AI assisted with design choices, debugging and documentation. For the
+interface, it helped generate the yellow dragon artwork, integrate the
+PNG sprites into Pygame and run rendering checks.

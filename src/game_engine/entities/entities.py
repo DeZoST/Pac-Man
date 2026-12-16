@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from math import ceil, floor
 
 from ..config import (
     EATEN_SPEED,
@@ -72,28 +73,20 @@ class Entity:
             if delta_x == 0 and delta_y == 0:
                 break
 
-            if delta_x != 0:
-                distance_to_next_tile = abs(
-                    (current_tile_x + delta_x) - self.x
-                )
-            else:
-                distance_to_next_tile = abs(
-                    (current_tile_y + delta_y) - self.y
-                )
-
-            if distance_to_next_tile < 1e-9:
-                if delta_x != 0:
-                    self.x = float(current_tile_x + delta_x)
-                else:
-                    self.y = float(current_tile_y + delta_y)
-                continue
+            # Rounding switches tiles halfway through a corridor.
+            # Target the next centre in the direction of travel.
+            position = self.x if delta_x else self.y
+            step = delta_x or delta_y
+            origin = floor(position) if step > 0 else ceil(position)
+            target = origin + step
+            distance_to_next_tile = abs(target - position)
 
             travel_distance = self.speed * remaining_time
             if travel_distance >= distance_to_next_tile - 1e-9:
                 if delta_x != 0:
-                    self.x = float(current_tile_x + delta_x)
+                    self.x = float(target)
                 else:
-                    self.y = float(current_tile_y + delta_y)
+                    self.y = float(target)
                 remaining_time -= (
                     distance_to_next_tile / self.speed
                     if self.speed > 0
