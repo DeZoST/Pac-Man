@@ -1,10 +1,10 @@
-*This project has been created as part of the 42 curriculum by alede-ba, vilecali.*
+_This project has been created as part of the 42 curriculum by alede-ba, vilecali._
 
 # Pac-Man
 
 ## Description
 
-A Python reimplementation of the classic Pac-Man arcade game.  The project is
+A Python reimplementation of the classic Pac-Man arcade game. The project is
 split in two: the core game engine, algorithms, maze
 integration, scoring, highscore system and cheat mode, and the
 graphical user interface (Pygame).
@@ -35,16 +35,16 @@ python3 pac-man.py config.json
 
 Run `python3 pregame_graphics.py` to open the same interface with the default config.
 
-| Action | Keys |
-| --- | --- |
-| Select a main menu or pause option | Up / Down, then Enter or Space |
-| Move | Arrow keys, WASD or ZQSD |
-| Pause or resume | Escape |
-| Leave the controls or leaderboard screen | Enter or Escape |
-| Save a qualifying score | Type a name, then press Enter. Backspace edits the name and Escape skips saving. |
-| Toggle invincibility or freeze ghosts | I or F, respectively |
-| Add one life or skip a level | L or K, respectively |
-| Double speed or restore normal speed | + or -, respectively |
+| Action                                   | Keys                                                                             |
+| ---------------------------------------- | -------------------------------------------------------------------------------- |
+| Select a main menu or pause option       | Up / Down, then Enter or Space                                                   |
+| Move                                     | Arrow keys, WASD or ZQSD                                                         |
+| Pause or resume                          | Escape                                                                           |
+| Leave the controls or leaderboard screen | Enter or Escape                                                                  |
+| Save a qualifying score                  | Type a name, then press Enter. Backspace edits the name and Escape skips saving. |
+| Toggle invincibility or freeze ghosts    | I or F, respectively                                                             |
+| Add one life or skip a level             | L or K, respectively                                                             |
+| Double speed or restore normal speed     | + or -, respectively                                                             |
 
 ### Graphical interface
 
@@ -56,9 +56,6 @@ a life. After you eat a ghost, its eyes travel back to its corner.
 The top bar shows score, lives, level and remaining time. Active test
 modes appear below the maze. Open **Commandes** for the controls or
 **Meilleurs scores** for the top ten. The menus are in French.
-
-See the [Pygame integration guide](GUI_INTEGRATION.md) for screen
-transitions, drawing logic and the [sprite inventory](assets/README.md).
 
 ### Debug
 
@@ -81,25 +78,25 @@ make clean
 ## Configuration
 
 The configuration file is JSON with support for `#`, `//` and `/* */`
-comments.  Invalid or missing values are clamped to safe defaults and a
+comments. Invalid or missing values are clamped to safe defaults and a
 warning is logged.
 
-| Key | Default | Description |
-|-----|---------|-------------|
-| `highscore_filename` | `highscores.json` | Where highscores are stored |
-| `levels` | 10 levels 15x15 | Array of `{width, height}`. Shorter lists are padded to 10 levels with 15x15 mazes. |
-| `lives` | 3 | Starting lives |
-| `pacgum` | 42 | Reserved (pacgum count derived from maze) |
-| `points_per_pacgum` | 10 | Points per pacgum |
-| `points_per_super_pacgum` | 50 | Points per super-pacgum |
-| `points_per_ghost` | 200 | Points per edible ghost |
-| `seed` | 42 | Seed for the first level |
-| `level_max_time` | 90 | Seconds per level |
+| Key                       | Default           | Description                                                                         |
+| ------------------------- | ----------------- | ----------------------------------------------------------------------------------- |
+| `highscore_filename`      | `highscores.json` | Where highscores are stored                                                         |
+| `levels`                  | 10 levels 15x15   | Array of `{width, height}`. Shorter lists are padded to 10 levels with 15x15 mazes. |
+| `lives`                   | 3                 | Starting lives                                                                      |
+| `pacgum`                  | 42                | Reserved (pacgum count derived from maze)                                           |
+| `points_per_pacgum`       | 10                | Points per pacgum                                                                   |
+| `points_per_super_pacgum` | 50                | Points per super-pacgum                                                             |
+| `points_per_ghost`        | 200               | Points per edible ghost                                                             |
+| `seed`                    | 42                | Seed for the first level                                                            |
+| `level_max_time`          | 90                | Seconds per level                                                                   |
 
 ## Highscore system
 
 Highscores are stored as a JSON array of `{name, score}` objects in the file
-named by `highscore_filename`.  The system keeps the top 10 scores, validates
+named by `highscore_filename`. The system keeps the top 10 scores, validates
 player names (max 10 characters, alphanumeric and spaces) and scores
 (non-negative integers), and is robust to missing or corrupt files (it
 starts empty and recreates the file on save).
@@ -107,10 +104,10 @@ starts empty and recreates the file on save).
 ## Maze generation
 
 Mazes are generated by the externally assigned `mazegenerator` package
-(`MazeGenerator`), used as-is.  `MazeAdapter` translates its bitmask grid
+(`MazeGenerator`), used as-is. `MazeAdapter` translates its bitmask grid
 into a `MazeMap` with walkability, wall queries, and placements for
-pacgums, super-pacgums, the player and the ghosts.  The first level uses the
-configured seed; subsequent levels use random seeds.  `PERFECT` is `False` to
+pacgums, super-pacgums, the player and the ghosts. The first level uses the
+configured seed; subsequent levels use random seeds. `PERFECT` is `False` to
 produce Pac-Man-compatible (braided) corridors.
 
 ## Implementation

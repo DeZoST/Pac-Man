@@ -1,5 +1,6 @@
 """Drawing routines for the maze and French interface."""
 
+import sys
 from math import ceil
 from pathlib import Path
 
@@ -16,7 +17,15 @@ ACCENT = "#80e3ce"
 GOLD = "#ffda69"
 MUTED = "#a9bbd7"
 WALL = "#608cf5"
-ASSETS = Path(__file__).resolve().parents[3] / "assets"
+if getattr(sys, "frozen", False):
+    _meipass = getattr(sys, "_MEIPASS", None)
+    if _meipass:
+        _base = Path(_meipass)
+    else:
+        _base = Path(sys.executable).resolve().parent
+    ASSETS = _base / "assets"
+else:
+    ASSETS = Path(__file__).resolve().parents[3] / "assets"
 FACING = {(1, 0): "right", (-1, 0): "left", (0, 1): "down", (0, -1): "up"}
 GHOSTS = {"blinky": "rouge", "pinky": "rose", "inky": "bleu", "clyde": "vert"}
 SIZE = 800

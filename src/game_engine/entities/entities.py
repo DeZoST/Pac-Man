@@ -67,14 +67,12 @@ class Entity:
                     )
                 )
                 if current_direction_blocked:
-                    self.direction = (0, 0)
+                    break
 
             delta_x, delta_y = self.direction
             if delta_x == 0 and delta_y == 0:
                 break
 
-            # Rounding switches tiles halfway through a corridor.
-            # Target the next centre in the direction of travel.
             position = self.x if delta_x else self.y
             step = delta_x or delta_y
             origin = floor(position) if step > 0 else ceil(position)

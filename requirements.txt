@@ -1,2 +1,12 @@
+# Static Analysis & Linting
+flake8>=6.0.0
+mypy>=1.5.0
+
+# Graphics & UI
+pygame-ce>=2.5
+
+# Packaging & Distribution
+pyinstaller>=6.0.0
+
+# External Dependencies
 ./mazegenerator-00001/mazegenerator-2.1.0-py3-none-any.whl
-pygame>=2.1

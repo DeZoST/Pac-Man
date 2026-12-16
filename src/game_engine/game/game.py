@@ -110,6 +110,7 @@ class Game:
         self.ghosts: list[Ghost] = []
         self.pacgums: set[tuple[int, int]] = set()
         self.super_pacgums: set[tuple[int, int]] = set()
+        self.ghost_spawns: list[tuple[int, int]] = []
 
         self._level_complete_timer: float = 0.0
         self._scatter_timer: float = 0.0
@@ -144,6 +145,7 @@ class Game:
         self.level_index = index
         self.pacgums = set(maze.pacgums)
         self.super_pacgums = set(maze.super_pacgums)
+        self.ghost_spawns = list(maze.ghost_spawns[:4])
 
         player_spawn_x, player_spawn_y = maze.player_spawn
         self.player = Player(
@@ -187,10 +189,12 @@ class Game:
                 personality=personality,
                 x=float(spawn[0]),
                 y=float(spawn[1]),
-                speed=GHOST_SPEED,
+                speed=GHOST_SPEED
+                + self._random_generator.uniform(-0.4, 0.4),
             )
             ghost.reset_for_level(spawn, ghost_home)
             ghost.scatter_target = ghost_home
+            ghost.state = GhostState.CHASE
             self.ghosts.append(ghost)
 
         self.time_remaining = float(self.config.level_max_time)
@@ -280,11 +284,7 @@ class Game:
             if ghost.state in (
                 GhostState.CHASE, GhostState.SCATTER
             ):
-                ghost.state = (
-                    GhostState.SCATTER
-                    if self._scatter_mode
-                    else GhostState.CHASE
-                )
+                ghost.state = GhostState.CHASE
 
         self.player.update_movement(dt, maze)
 
@@ -318,6 +318,10 @@ class Game:
                 ):
                     ghost.state = GhostState.FRIGHTENED
                     ghost.frightened_timer = FRIGHTENED_DURATION
+                    ghost.direction = (
+                        -ghost.direction[0], -ghost.direction[1]
+                    )
+                    ghost.requested = ghost.direction
 
         for ghost in self.ghosts:
             if ghost.tile() != player_tile:
@@ -326,6 +330,10 @@ class Game:
                 self.score += self.config.points_per_ghost
                 ghost.state = GhostState.EATEN
                 ghost.frightened_timer = 0.0
+                ghost.direction = (
+                    -ghost.direction[0], -ghost.direction[1]
+                )
+                ghost.requested = ghost.direction
             elif (
                 ghost.state
                 not in (GhostState.EATEN, GhostState.HOME)
@@ -360,13 +368,14 @@ class Game:
             self.player.direction = DIR_NONE
             self.player.requested = DIR_NONE
         self.time_remaining = float(self.config.level_max_time)
-        for ghost in self.ghosts:
-            ghost.reset_for_level(ghost.home, ghost.home)
-            ghost.state = (
-                GhostState.SCATTER
-                if self._scatter_mode
-                else GhostState.CHASE
+        for index, ghost in enumerate(self.ghosts):
+            spawn = (
+                self.ghost_spawns[index]
+                if index < len(self.ghost_spawns)
+                else ghost.home
             )
+            ghost.reset_for_level(spawn, ghost.home)
+            ghost.state = GhostState.CHASE
 
     def skip_level(self) -> None:
         """Request a level skip via cheat mode."""
