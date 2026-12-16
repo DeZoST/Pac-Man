@@ -124,9 +124,6 @@ produce Pac-Man-compatible (braided) corridors.
 - `src/game_engine/rendering/renderer_protocol.py` - renderer protocol and null renderer.
 - `src/game_engine/rendering/game_loop.py` - simple game loop helper.
 
-Ghost AI implements the classic personalities (Blinky, Pinky, Inky, Clyde)
-with scatter/chase cycles and frightened/eaten states.
-
 ## General software architecture
 
 [pac-man.py](pac-man.py) loads the configuration, creates a `Game` and
