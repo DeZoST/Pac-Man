@@ -20,7 +20,6 @@ class GhostState(Enum):
     """Ghost behavioral states."""
 
     CHASE = "chase"
-    SCATTER = "scatter"
     FRIGHTENED = "frightened"
     EATEN = "eaten"
     HOME = "home"
@@ -168,7 +167,7 @@ class Ghost(Entity):
         self.requested = (0, 0)
         self.home = home
         self.scatter_target = home
-        self.state = GhostState.SCATTER
+        self.state = GhostState.CHASE
         self.frightened_timer = 0.0
         self.home_timer = 0.0
 

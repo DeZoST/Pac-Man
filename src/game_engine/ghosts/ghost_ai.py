@@ -125,7 +125,6 @@ def update_ghost(
     player_tile: tuple[int, int],
     player_direction: tuple[int, int],
     blinky_tile: tuple[int, int],
-    frightened: bool,
 ) -> None:
     """Update a single ghost: timers, state transitions and movement."""
     if ghost.state == GhostState.FRIGHTENED:
@@ -141,14 +140,6 @@ def update_ghost(
             ghost.x, ghost.y = (
                 float(ghost.home[0]), float(ghost.home[1])
             )
-
-    if frightened and ghost.state in (
-        GhostState.CHASE, GhostState.SCATTER
-    ):
-        ghost.state = GhostState.FRIGHTENED
-        ghost.frightened_timer = max(
-            ghost.frightened_timer, 8.0
-        )
 
     if ghost.state == GhostState.EATEN:
         if ghost.tile() == ghost.home:

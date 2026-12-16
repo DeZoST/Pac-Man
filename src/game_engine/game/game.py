@@ -9,12 +9,10 @@ from typing import Any
 
 from ..cheats import CheatMode
 from ..config import (
-    CHASE_DURATION,
     FRIGHTENED_DURATION,
     GHOST_SPEED,
     LEVEL_COMPLETE_DELAY,
     PLAYER_SPEED,
-    SCATTER_DURATION,
     STATE_GAME_OVER,
     STATE_IDLE,
     STATE_LEVEL_COMPLETE,
@@ -113,10 +111,6 @@ class Game:
         self.ghost_spawns: list[tuple[int, int]] = []
 
         self._level_complete_timer: float = 0.0
-        self._scatter_timer: float = 0.0
-        self._scatter_mode: bool = True
-        self._scatter_duration: float = SCATTER_DURATION
-        self._chase_duration: float = CHASE_DURATION
         self._random_generator = random.Random()
 
     def start_game(self) -> None:
@@ -199,8 +193,6 @@ class Game:
 
         self.time_remaining = float(self.config.level_max_time)
         self._level_complete_timer = 0.0
-        self._scatter_timer = self._scatter_duration
-        self._scatter_mode = True
         self.state = GameState.PLAYING
 
     def pause(self) -> None:
@@ -271,21 +263,6 @@ class Game:
             self.lives += self.cheats.extra_lives
             self.cheats.extra_lives = 0
 
-        self._scatter_timer -= dt
-        if self._scatter_timer <= 0:
-            self._scatter_mode = not self._scatter_mode
-            self._scatter_timer = (
-                self._scatter_duration
-                if self._scatter_mode
-                else self._chase_duration
-            )
-
-        for ghost in self.ghosts:
-            if ghost.state in (
-                GhostState.CHASE, GhostState.SCATTER
-            ):
-                ghost.state = GhostState.CHASE
-
         self.player.update_movement(dt, maze)
 
         player_tile = self.player.tile()
@@ -303,7 +280,6 @@ class Game:
                 player_tile,
                 player_direction,
                 blinky_tile,
-                frightened=False,
             )
 
         if player_tile in self.pacgums:
