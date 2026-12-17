@@ -13,6 +13,8 @@ The engine is intentionally GUI-agnostic: it exposes a `Game` object with an
 `update(dt, inputs)` method and a `snapshot()` method that the GUI layer can
 poll every frame.
 
+### Itch.io page: [https://dezost.itch.io/pac-man-42](https://dezost.itch.io/pac-man-42)
+
 ## Instructions
 
 ### Installation
