@@ -91,7 +91,7 @@ install:
 #  run - Execute the main script
 # ------------------------------------------------------------
 
-run:
+run: install
 	@$(ECHO) "$(YELLOW)>>> Running $(MAIN) $(CONFIG)...$(RESET)"
 	@$(PYTHON) $(MAIN) $(CONFIG)
 
