@@ -55,13 +55,7 @@ def choose_direction(
             valid_directions.append(candidate_direction)
 
     if not valid_directions:
-        for candidate_direction in (
-            (0, -1), (-1, 0), (0, 1), (1, 0)
-        ):
-            if _can_move(maze, current_x, current_y, candidate_direction):
-                valid_directions.append(candidate_direction)
-        if not valid_directions:
-            return (0, 0)
+        return (0, 0)
 
     if ghost.state == GhostState.FRIGHTENED:
         return random.choice(valid_directions)

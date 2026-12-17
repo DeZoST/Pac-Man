@@ -266,10 +266,6 @@ class Game:
         self.player.update_movement(dt, maze)
 
         player_tile = self.player.tile()
-        player_direction = self.player.direction
-        blinky_tile = (
-            self.ghosts[0].tile() if self.ghosts else player_tile
-        )
         for ghost in self.ghosts:
             if self.cheats.ghost_freeze:
                 continue
@@ -278,8 +274,6 @@ class Game:
                 dt,
                 maze,
                 player_tile,
-                player_direction,
-                blinky_tile,
             )
 
         if player_tile in self.pacgums:
