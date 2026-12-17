@@ -77,13 +77,15 @@ help:
 install:
 	@if [ ! -d "$(VENV)" ]; then \
 		$(ECHO) "$(YELLOW)>>> No venv detected$(RESET)"; \
-		$(ECHO) "$(YELLOW)>>> Creating new venv...$(RESET)"; \
-		python3 -m venv $(VENV); \
+		$(ECHO) "$(YELLOW)>>> Creating virtualenv...$(RESET)"; \
+		python3 -m pip install --user virtualenv; \
+		python3 -m virtualenv $(VENV); \
 	fi
 	@$(ECHO) "$(YELLOW)>>> Installing dependencies inside $(VENV)...$(RESET)"
 	@$(PIP) install --upgrade pip
 	@$(PIP) install -r requirements.txt
 	@$(ECHO) "$(CYAN)>>> Installation complete.$(RESET)"
+
 
 # ------------------------------------------------------------
 #  run - Execute the main script
