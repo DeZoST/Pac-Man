@@ -31,10 +31,8 @@ PERSONALITIES = (BLINKY, PINKY, INKY, CLYDE)
 def target_tile(
     ghost: Ghost,
     player_tile: tuple[int, int],
-    player_direction: tuple[int, int],
-    blinky_tile: tuple[int, int],
 ) -> tuple[int, int]:
-    """Compute the target tile for a ghost according to its personality."""
+    """Compute the target tile for a ghost."""
     if ghost.state == GhostState.FRIGHTENED:
         return ghost.scatter_target
     if ghost.state == GhostState.EATEN:
@@ -123,8 +121,6 @@ def update_ghost(
     dt: float,
     maze: MazeMap,
     player_tile: tuple[int, int],
-    player_direction: tuple[int, int],
-    blinky_tile: tuple[int, int],
 ) -> None:
     """Update a single ghost: timers, state transitions and movement."""
     if ghost.state == GhostState.FRIGHTENED:
@@ -152,7 +148,7 @@ def update_ghost(
         ghost.requested = (0, 0)
     else:
         ghost_target = target_tile(
-            ghost, player_tile, player_direction, blinky_tile
+            ghost, player_tile
         )
         ghost.requested = choose_direction(
             ghost, maze, ghost_target
